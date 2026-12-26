@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: group26310-handwriting-cloud
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLOUD_API_KEY
+        value: group26310
+      - key: CLOUD_DATA_DIR
+        value: /tmp/handwriting_cloud_data

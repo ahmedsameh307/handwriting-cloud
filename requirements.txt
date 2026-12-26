@@ -1,0 +1,2 @@
+# Pure Python 3.11+ standard library only — zero external packages required.
+# Runs out of the box on Windows, Raspberry Pi, Render.com, and Railway.app.
