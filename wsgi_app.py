@@ -8,7 +8,7 @@ On PythonAnywhere:
     1. Upload/clone the repository to ``/home/<username>/handwriting-cloud``
     2. In the Web tab -> WSGI configuration file, import ``application``:
            import sys
-           path = '/home/<username>/handwriting-cloud'
+           path = '/home/ahmed307/handwriting-cloud'
            if path not in sys.path:
                sys.path.insert(0, path)
            from wsgi_app import application
