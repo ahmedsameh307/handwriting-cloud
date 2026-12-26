@@ -55,12 +55,6 @@
     });
   }
 
-  function formatMs(ms) {
-    const n = Number(ms || 0);
-    if (n <= 0) return "—";
-    return n >= 1000 ? `${(n / 1000).toFixed(2)}s` : `${Math.round(n)} ms`;
-  }
-
   function starsText(n) {
     const count = Math.max(0, Math.min(3, Number(n || 0)));
     return "★".repeat(count) + "☆".repeat(3 - count);
@@ -189,7 +183,9 @@
 
     el("kpiPoints").innerHTML = `${k.total_points || 0} <span class="kpi-unit">pts</span>`;
     el("kpiStars").textContent = `★ ${k.total_stars || 0} stars earned`;
-    el("kpiResponseTime").textContent = `Avg response: ${formatMs(k.avg_response_time_ms)}`;
+    el("kpiAvgStars").textContent = total > 0
+      ? `Avg: ${(Number(k.total_stars || 0) / total).toFixed(2)} ★ / attempt`
+      : "3★ Perfect · 1★ Close";
   }
 
   function renderChart(data) {
@@ -231,7 +227,7 @@
           `Recognized: "${a.recognized_word || "∅"}"`,
           `CER: ${Number(a.cer_pct).toFixed(1)}% · Char Acc: ${Number(a.char_accuracy_pct).toFixed(1)}%`,
           `Tier: ${tierLabel(a.tier)} · ${starsText(a.stars)}`,
-          `${shortVariant(a.selected_variant) || "OCR"} · ${formatMs(a.response_time_ms)}`,
+          `Variant: ${shortVariant(a.selected_variant) || "OCR"}`,
         ],
       }));
     }
@@ -342,7 +338,7 @@
     el("batchTableCount").textContent = `${batches.length} ${batches.length === 1 ? "batch" : "batches"}`;
     const body = el("batchesTableBody");
     if (batches.length === 0) {
-      body.innerHTML = '<tr><td colspan="8" class="table-empty">No 5-attempt batches received yet.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="table-empty">No 5-attempt batches received yet.</td></tr>';
       return;
     }
 
@@ -368,7 +364,6 @@
             <td>${deltaHtml}</td>
             <td>${charAcc.toFixed(1)}%</td>
             <td><span class="stars">★</span> ${Number(b.avg_stars || 0).toFixed(1)}</td>
-            <td>${formatMs(b.avg_response_time_ms)}</td>
             <td><span class="trend-badge trend-${esc(b.trend)}">${esc(trendLabel(b.trend))}</span></td>
           </tr>
         `;
@@ -500,7 +495,6 @@
                 <div class="variant-row ${isSel ? "selected" : ""}">
                   <span><strong>${esc(shortVariant(v.key) || v.key)}</strong>${isSel ? " · Selected" : ""}</span>
                   <span class="mono-word">${esc(v.prediction || "∅")}</span>
-                  <span style="color:#64748b">${formatMs(v.inference_ms)}</span>
                 </div>
               `;
             })
@@ -523,7 +517,7 @@
         <div class="detail-item"><span>CER ↓</span><strong class="${cerClass(cer)}">${cer.toFixed(2)}%</strong></div>
         <div class="detail-item"><span>Char Accuracy</span><strong>${charAcc.toFixed(2)}%</strong></div>
         <div class="detail-item"><span>Edit Distance</span><strong>${a.edit_distance} chars</strong></div>
-        <div class="detail-item"><span>Response Time</span><strong>${formatMs(a.response_time_ms)}</strong></div>
+        <div class="detail-item"><span>Word Try</span><strong>#${a.word_attempt_no || 1}</strong></div>
         <div class="detail-item"><span>Selected Variant</span><strong>${esc(shortVariant(a.selected_variant) || "—")}</strong></div>
         <div class="detail-item"><span>DBNet Text Box</span><strong>${esc(dbnetText)}</strong></div>
       </div>
